@@ -129,6 +129,7 @@ class RidePricingEnv(gym.Env):
         # Precompute per-row arrays used every step.
         self._duration = duration
         self._base = base
+        self._historical = rows["Historical_Cost_of_Ride"].to_numpy(float)
         self._time = rows["Time_of_Booking"].to_numpy()
         self._beta = self.cfg.beta_ref * (
             rows["Customer_Loyalty_Status"].map(self.cfg.tier_factor).to_numpy(float)
@@ -171,17 +172,25 @@ class RidePricingEnv(gym.Env):
         ], dtype=np.float32)
         return np.concatenate([self._request_feats[self._rows[self._k]], dynamic])
 
-    def _advance_to_servable(self) -> tuple[int, float]:
-        """Skip requests that arrive with no free driver; return (lost count, base fare lost)."""
-        lost, lost_fare = 0, 0.0
+    def _advance_to_servable(self) -> list[int]:
+        """Skip requests that arrive with no free driver; return the dataset rows that were lost."""
+        lost_rows = []
         while self._k < self.cfg.requests_per_shift:
             self._now = self._arrivals[self._k]
             if self._free_drivers() > 0:
                 break
-            lost += 1
-            lost_fare += self._base[self._rows[self._k]]
+            lost_rows.append(int(self._rows[self._k]))
             self._k += 1
-        return lost, lost_fare
+        return lost_rows
+
+    def historical_multiplier(self) -> float:
+        """Multiplier that reproduces the current request's recorded historical price.
+
+        Used only to evaluate the historical static policy: the recorded price divided by the
+        fitted base fare, so it carries the data's per-ride noise and is not limited to MULTIPLIERS.
+        """
+        row = self._rows[self._k]
+        return float(self._historical[row] / self._base[row])
 
     # --------------------------------------------------------------------- API
     def reset(self, *, seed: int | None = None, options: dict | None = None):
@@ -207,11 +216,16 @@ class RidePricingEnv(gym.Env):
     def step(self, action):
         if not self.action_space.contains(action):
             raise ValueError(f"Invalid action {action!r}")
+        return self.step_multiplier(float(self.multipliers[int(action)]))
+
+    def step_multiplier(self, m: float):
+        """Step with an explicit multiplier (any positive value). step() maps actions onto this."""
         if self._k >= self.cfg.requests_per_shift:
             raise RuntimeError("Episode is over; call reset()")
+        if not m > 0:
+            raise ValueError(f"Multiplier must be positive, got {m!r}")
 
         row = self._rows[self._k]
-        m = float(self.multipliers[int(action)])
         base = float(self._base[row])
         p_accept = 1.0 / (1.0 + np.exp(-(self._logit_p0 - self._beta[row] * (m - 1.0))))
         accepted = bool(self.np_random.random() < p_accept)
@@ -234,10 +248,11 @@ class RidePricingEnv(gym.Env):
         }
 
         self._k += 1
-        lost, lost_fare = self._advance_to_servable()
-        reward -= self.cfg.lost_ride_penalty * lost_fare
-        self._totals["no_driver"] += lost
-        info["lost_no_driver"] = lost
+        lost_rows = self._advance_to_servable()
+        reward -= self.cfg.lost_ride_penalty * float(self._base[np.asarray(lost_rows, dtype=int)].sum())
+        self._totals["no_driver"] += len(lost_rows)
+        info["lost_no_driver"] = len(lost_rows)
+        info["lost_no_driver_segments"] = [(self._location[r], self._loyalty[r]) for r in lost_rows]
 
         terminated = self._k >= self.cfg.requests_per_shift
         if terminated:
