@@ -1,13 +1,19 @@
 # Local development environment (Python 3.12).
 # Install: python -m pip install -r requirements.txt
 # Add a line here whenever a new library is needed.
-# The SageMaker training container gets its own, smaller requirements file
-# (its PyTorch is preinstalled), added with the training script.
+# The SageMaker training container uses src/requirements.txt instead (its PyTorch is preinstalled).
 
 # Simulator (src/pricing_env.py)
 numpy>=1.26,<3
 pandas>=2.2,<3
 gymnasium>=1.0,<2
+
+# Training (src/train.py); torch is pulled in by stable-baselines3
+stable-baselines3==2.9.2
+torch>=2.8,<3
+
+# SageMaker launch notebook (notebooks/02_train_sagemaker.ipynb); SDK v3 removed sagemaker.pytorch.PyTorch
+sagemaker>=2.257,<3
 
 # EDA notebook (notebooks/01_eda.ipynb)
 matplotlib>=3.8,<4
