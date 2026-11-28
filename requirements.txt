@@ -1,0 +1,18 @@
+# Local development environment (Python 3.12).
+# Install: python -m pip install -r requirements.txt
+# Add a line here whenever a new library is needed.
+# The SageMaker training container gets its own, smaller requirements file
+# (its PyTorch is preinstalled), added with the training script.
+
+# Simulator (src/pricing_env.py)
+numpy>=1.26,<3
+pandas>=2.2,<3
+gymnasium>=1.0,<2
+
+# EDA notebook (notebooks/01_eda.ipynb)
+matplotlib>=3.8,<4
+statsmodels>=0.14,<1
+jupyter>=1.0
+
+# Tests
+pytest>=8,<10

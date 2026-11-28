@@ -18,9 +18,9 @@ A contextual bandit picks the best action for each request on its own, because n
 | Option | Reward per request | Trade-off |
 |---|---|---|
 | Revenue only | fare if accepted, else 0 | Simple, but it learns to price out riders whenever drivers are scarce |
-| **Revenue − penalty (chosen)** | fare if accepted, else −λ | λ approximates the long-term cost of a rider left unserved (churn, reputation), which the data cannot measure directly |
+| **Revenue − penalty (chosen)** | fare if accepted, else −λ × base fare | λ approximates the long-term cost of a rider left unserved (churn, reputation), which the data cannot measure directly |
 
-The penalty weight λ is tuned and reported as a sensitivity analysis, not treated as a known value.
+The default is **λ = 0.3**: a lost rider costs 30% of the fare they would have paid. Scaling the penalty by the fare keeps it meaningful on both $30 and $800 rides. It applies both when a rider declines the price and when no driver is free. The value is an assumption, not an estimate, so results are reported for λ = 0, 0.15, 0.3 and 0.6.
 
 ### Constraints
 
