@@ -125,6 +125,7 @@ class RidePricingEnv(gym.Env):
             + self.base_coef[2] * (df["Vehicle_Type"] == "Premium").to_numpy(float)
         max_duration = float(df["Expected_Ride_Duration"].max())
         max_base = float(all_base.max())
+        self.max_duration, self.max_base = max_duration, max_base  # observation scaling, saved for serving
 
         # Precompute per-row arrays used every step.
         self._duration = duration

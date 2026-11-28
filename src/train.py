@@ -32,7 +32,7 @@ from stable_baselines3.common.env_util import make_vec_env
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from baselines import BASELINES  # noqa: E402
 from evaluation import evaluate  # noqa: E402
-from pricing_env import MULTIPLIERS, OBS_DIM, RidePricingEnv, SimConfig  # noqa: E402
+from pricing_env import MULTIPLIERS, OBS_DIM, RATIO_CAP, RidePricingEnv, SimConfig  # noqa: E402
 
 VAL_SEED, TEST_SEED = 10_000, 20_000  # evaluation shifts never overlap training seeds
 
@@ -158,6 +158,10 @@ def main(argv=None) -> None:
         "base_price_coef": {"intercept": float(env.base_coef[0]), "per_minute": float(env.base_coef[1]),
                             "premium": float(env.base_coef[2])},
         "reward_scale_usd": float(env.reward_scale),
+        # Everything inference.py needs to rebuild observations and the policy without gymnasium/SB3.
+        "obs_normalization": {"max_duration": env.max_duration, "max_base": env.max_base, "ratio_cap": RATIO_CAP,
+                              "mean_ride_minutes": env._mean_ride_minutes},
+        "policy_activation": "tanh",  # SB3 PPO MlpPolicy default
         "hyperparameters": {k: v for k, v in vars(args).items() if k not in ("train", "model_dir", "output_data_dir")},
         "versions": {"torch": torch.__version__, "python": sys.version.split()[0]},
     }
