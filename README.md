@@ -67,7 +67,7 @@ Automatic Model Tuning runs several training jobs and keeps the one with the bes
 
 PPO earns $4,329 ± 128 more per shift than fixed 1.0× (+13%) and $576 ± 159 more than the rule (+1.6%), never prices at the 2.0× cap, and meets the fairness and service targets, though it serves fewer riders than static pricing. The endpoint answered in 70 ms at p95, data capture logged all 60 requests, and the whole AWS run cost about $0.40.
 
-**Caveats:** one training seed; the deployed model was the tuned trial, not the stronger default; the policy charges Gold riders more than Regular riders (1.25× vs. 1.17× on average); and in the 5-request endpoint test, prices did not change when drivers were scarce. Slides with speaker notes: [presentation/surge_pricing_rl_sagemaker.pptx](presentation/surge_pricing_rl_sagemaker.pptx).
+**Caveats:** one training seed; the deployed model was the tuned trial, not the stronger default; the policy charges Gold riders more than Regular riders (1.25× vs. 1.17× on average); and in the 5-request endpoint test, prices did not change when drivers were scarce.
 
 ## AWS Setup and Deployment
 
