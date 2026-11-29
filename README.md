@@ -41,29 +41,37 @@ All metrics are measured on held-out rides and compared with two baselines: the 
 
 ## Training
 
-`src/train.py` trains PPO (Schulman et al., 2017) from Stable-Baselines3 (Raffin et al., 2021) on the shift simulator in `src/pricing_env.py`: 20 drivers, 150 requests per 480-minute shift, and eight multipliers from 0.8× to 2.0×. It runs as a SageMaker training job from `notebooks/02_train_sagemaker.ipynb`, using the `sagemaker.pytorch.PyTorch` estimator on one ml.m5.xlarge (CPU). Dependencies come from `src/requirements.txt`, and the CSV arrives from S3 through the `train` channel. A 4,096-step smoke test runs before the full job.
+`src/train.py` trains PPO (Schulman et al., 2017) from Stable-Baselines3 (Raffin et al., 2021) on the shift simulator in `src/pricing_env.py`: 20 drivers, 150 requests per 480-minute shift, and eight multipliers from 0.8× to 2.0×. It runs as a SageMaker training job with the `sagemaker.pytorch.PyTorch` estimator (SDK v2), from `notebooks/02_train_sagemaker.ipynb` or end to end with `scripts/run_aws_pipeline.py`. Defaults: 300,000 timesteps (about 2,400 shifts), learning rate 3e-4, γ = 0.99, entropy coefficient 0.01, and a 64 × 64 network.
 
-Defaults: 300,000 timesteps (about 2,400 shifts), learning rate 3e-4, rollouts of 1,024 steps × 4 environments, batch 256, 10 epochs, γ = 0.99, entropy coefficient 0.01, and a 64 × 64 tanh network.
+The script logs `episode_reward=` during training and `val_*` and `test_*` metrics at the end; `metric_definitions` use regular expressions to turn them into CloudWatch metrics (Amazon Web Services, n.d.-d). Validation uses new shifts built from training rows; test uses the held-out rows and is only reported. A healthy run rises for about 150,000 steps, then plateaus above the rule-based baseline ([reference curve](docs/figures/reward_curve_reference.png)).
 
-The script prints `episode_reward=` during training and `val_*` and `test_*` metrics at the end; `metric_definitions` use regular expressions to turn these log lines into CloudWatch metrics (Amazon Web Services, n.d.-d). Validation uses new shifts built from training rows; test uses the held-out rows and is only reported. `model.tar.gz` holds `model.zip`, `env_config.json` (simulator settings and base-fare coefficients needed for serving), and `evaluation.json`.
-
-A healthy run rises for about 150,000 steps, then plateaus above the rule-based baseline ([reference curve](docs/figures/reward_curve_reference.png)). In a local run with the defaults, PPO earned $29.3k per shift on validation, against $28.2k for rule-based and $25.6k for fixed 1.0× pricing.
+**AWS run (November 28, 2026).** The account's ml.m5.xlarge training quota was 0, so training ran on ml.g6.xlarge; the workload is CPU-only, so the GPU went unused. The full job took 179 billable seconds and reached $29,410 validation reward per shift.
 
 ## Tuning
 
-Automatic Model Tuning runs several training jobs and keeps the one with the best objective (Amazon Web Services, n.d.-a). `notebooks/03_evaluate_and_tune.ipynb` maximizes `val:reward` with Bayesian search (Amazon Web Services, n.d.-g) over 6 jobs, 2 at a time:
+Automatic Model Tuning runs several training jobs and keeps the one with the best objective (Amazon Web Services, n.d.-a). `notebooks/03_evaluate_and_tune.ipynb` maximizes `val:reward` with Bayesian search (Amazon Web Services, n.d.-g) over 6 trials: learning rate 1e-4 to 1e-3 (logarithmic), entropy coefficient 0 to 0.05, and γ 0.95 to 0.999 on a reverse-logarithmic scale, which suits values just below 1 (Amazon Web Services, n.d.-c). Trials ran one at a time because of the GPU quota; Bayesian search is sequential in any case (Amazon Web Services, n.d.-b).
 
-- learning rate 1e-4 to 1e-3, logarithmic scale
-- entropy coefficient 0 to 0.05, linear scale
-- γ 0.95 to 0.999, reverse-logarithmic scale, which suits values just below 1 (Amazon Web Services, n.d.-c)
+**No trial beat the defaults:** the best scored $29,203 against $29,410 untuned. The three trials with γ below 0.985 scored lowest ($27,823–$28,654), consistent with the agent needing to plan across the shift. Next round: γ ≥ 0.98 and several seeds per setting. Compare trials on the tuning job's **Training jobs** tab in the console, or with `tuner.analytics().dataframe()`.
 
-Tuning on test reward would leak the held-out rows into model selection, so test metrics are only reported. Bayesian search is sequential, so only 2 jobs run in parallel (Amazon Web Services, n.d.-b); the 6 jobs use about 0.8–1.2 ml.m5.xlarge hours.
+## Results
 
-A local one-at-a-time sweep (default: $29.3k validation reward per shift) shows where to look. γ = 0.95 lost $1,270, because it makes the agent plan only about 20 requests ahead, which is further evidence that the problem is sequential. Learning rates of 1e-3 and 1e-4 lost $500–650, while entropy coefficients of 0 and 0.03 moved reward by under $100. The first change to try is raising γ's lower bound to 0.98. Compare trials on the tuning job's **Training jobs** tab in the console, or with `tuner.analytics().dataframe()`.
+500 held-out shifts, identical for every policy (`results/aws_run/eval_full/`). These are simulated: rider behavior is assumed.
+
+| Policy | Revenue per shift | Served | Fairness gap |
+|---|---|---|---|
+| **PPO (default)** | **$37,005** | 54.5% | 0.058 |
+| PPO (best tuning trial, deployed) | $36,814 | 53.8% | 0.019 |
+| Rule-based | $36,429 | 51.3% | 0.002 |
+| Fixed 1.0× | $32,676 | 58.4% | 0 |
+| Historical prices | $31,788 | 58.6% | 0.042 |
+
+PPO earns $4,329 ± 128 more per shift than fixed 1.0× (+13%) and $576 ± 159 more than the rule (+1.6%), never prices at the 2.0× cap, and meets the fairness and service targets, though it serves fewer riders than static pricing. The endpoint answered in 70 ms at p95, data capture logged all 60 requests, and the whole AWS run cost about $0.40.
+
+**Caveats:** one training seed; the deployed model was the tuned trial, not the stronger default; the policy charges Gold riders more than Regular riders (1.25× vs. 1.17× on average); and in the 5-request endpoint test, prices did not change when drivers were scarce. Slides with speaker notes: [presentation/surge_pricing_rl_sagemaker.pptx](presentation/surge_pricing_rl_sagemaker.pptx).
 
 ## AWS Setup and Deployment
 
-Everything runs in one region on Free Tier–eligible instances: an ml.t3.medium notebook instance (Amazon Linux 2023), training and the real-time endpoint on ml.m5.xlarge (CPU), and S3 for the data, model artifacts, and captured traffic. Training uses the supported PyTorch 2.14 Amazon Linux 2023 image. No supported PyTorch inference image exists, so the endpoint runs on the end-of-patch 2.6 image with a PyTorch-only handler (Amazon Web Services, n.d.-e, n.d.-f).
+Everything runs in one region: S3, training and tuning jobs, and a real-time endpoint on ml.m5.xlarge. Training uses the supported PyTorch 2.14 image; no supported PyTorch inference image exists, so the endpoint runs on the end-of-patch 2.6 image with a PyTorch-only handler (Amazon Web Services, n.d.-e, n.d.-f). `scripts/run_aws_pipeline.py` runs every stage from a local machine, and `scripts/cleanup_aws.py` deletes everything billable afterwards.
 
 - [AWS setup](docs/aws_setup.md): billing alert, S3 bucket, notebook instance and IAM role, training image.
 - [Deployment](docs/deployment.md): real-time endpoint with data capture, test requests, reading captured records, serverless option, cleanup.
