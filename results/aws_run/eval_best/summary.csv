@@ -1,0 +1,5 @@
+policy,revenue_usd,revenue_usd_ci95,reward_usd,acceptance_rate,service_rate,unserved_per_shift,rejected_per_shift,no_driver_per_shift,mean_multiplier,cap_share,fairness_gap
+ppo,36813.6531,153.2896,29290.7456,0.6464,0.5383,69.254,44.172,25.082,1.2154,0.0,0.0189
+historical static,31788.4664,121.7226,24725.4672,0.7883,0.5855,62.17,23.58,38.59,0.9903,0.0,0.0423
+fixed 1.0x,32676.1022,103.5718,25667.2702,0.7986,0.5835,62.472,22.068,40.404,1.0,0.0,0.0
+rule-based,36429.1987,202.0975,28288.3336,0.5762,0.5133,73.002,56.632,16.37,1.2865,0.0,0.0022

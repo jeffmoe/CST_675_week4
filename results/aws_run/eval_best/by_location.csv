@@ -1,0 +1,13 @@
+policy,segment,revenue_per_shift_usd,acceptance_rate,service_rate,unserved_per_shift,mean_multiplier,requests_per_shift
+ppo,Rural,12057.09,0.6497,0.5406,22.73,1.2109,49.48
+ppo,Suburban,11959.78,0.6379,0.529,22.7,1.2275,48.19
+ppo,Urban,12796.79,0.6511,0.5446,23.83,1.2086,52.32
+historical static,Rural,10357.89,0.7932,0.5898,20.3,0.9785,49.48
+historical static,Suburban,10560.65,0.7728,0.5733,20.56,1.0181,48.19
+historical static,Urban,10869.92,0.7981,0.5927,21.31,0.9758,52.32
+fixed 1.0x,Rural,10684.07,0.7967,0.5812,20.72,1.0,49.48
+fixed 1.0x,Suburban,10730.23,0.7968,0.5825,20.12,1.0,48.19
+fixed 1.0x,Urban,11261.81,0.8022,0.5867,21.63,1.0,52.32
+rule-based,Rural,11933.99,0.5758,0.5128,24.11,1.2868,49.48
+rule-based,Suburban,11964.54,0.5764,0.5138,23.43,1.2875,48.19
+rule-based,Urban,12530.67,0.5764,0.5135,25.46,1.2853,52.32

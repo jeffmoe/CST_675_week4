@@ -1,0 +1,13 @@
+policy,segment,revenue_per_shift_usd,acceptance_rate,service_rate,unserved_per_shift,mean_multiplier,requests_per_shift
+ppo,Regular,11929.86,0.666,0.5631,20.5,1.1646,46.91
+ppo,Silver,14194.98,0.6292,0.5307,27.82,1.2317,59.29
+ppo,Gold,10880.39,0.6474,0.5438,19.98,1.2512,43.8
+historical static,Regular,10353.96,0.7869,0.5857,19.43,0.9926,46.91
+historical static,Silver,12453.77,0.7892,0.5873,24.47,0.9888,59.29
+historical static,Gold,8980.75,0.7887,0.583,18.27,0.9898,43.8
+fixed 1.0x,Regular,10622.7,0.7995,0.5841,19.51,1.0,46.91
+fixed 1.0x,Silver,12825.74,0.7987,0.5864,24.52,1.0,59.29
+fixed 1.0x,Gold,9227.66,0.7976,0.579,18.44,1.0,43.8
+rule-based,Regular,11149.04,0.5445,0.4858,24.12,1.2858,46.91
+rule-based,Silver,14218.09,0.5731,0.5112,28.98,1.2867,59.29
+rule-based,Gold,11062.07,0.6145,0.5456,19.91,1.287,43.8

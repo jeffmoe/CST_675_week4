@@ -1,0 +1,75 @@
+{
+  "sim_config": {
+    "shift_minutes": 480.0,
+    "requests_per_shift": 150,
+    "starting_drivers": 20,
+    "pickup_minutes": 5.0,
+    "p0": 0.8,
+    "beta_scale": 1.0,
+    "tier_factor": {
+      "Regular": 1.0,
+      "Silver": 0.85,
+      "Gold": 0.7
+    },
+    "vehicle_factor": {
+      "Economy": 1.0,
+      "Premium": 0.75
+    },
+    "lost_ride_penalty": 0.3,
+    "acceptance_noise_sd": 0.0,
+    "time_of_day": null,
+    "split": "train",
+    "test_fraction": 0.2,
+    "split_seed": 42
+  },
+  "multipliers": [
+    0.8,
+    0.9,
+    1.0,
+    1.15,
+    1.3,
+    1.5,
+    1.75,
+    2.0
+  ],
+  "obs_dim": 17,
+  "base_price_coef": {
+    "intercept": 0.14819093260464267,
+    "per_minute": 3.4928958799391228,
+    "premium": 46.901633967800684
+  },
+  "reward_scale_usd": 371.9486402764547,
+  "obs_normalization": {
+    "max_duration": 180.0,
+    "max_base": 675.7710832894473,
+    "ratio_cap": 10.0,
+    "mean_ride_minutes": 104.588
+  },
+  "policy_activation": "tanh",
+  "hyperparameters": {
+    "total_timesteps": 300000,
+    "learning_rate": 0.00020823093213441206,
+    "n_steps": 1024,
+    "batch_size": 256,
+    "n_epochs": 10,
+    "gamma": 0.9989970650498586,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01745338316056791,
+    "net_arch": "64,64",
+    "n_envs": 4,
+    "seed": 42,
+    "starting_drivers": 20,
+    "requests_per_shift": 150,
+    "lost_ride_penalty": 0.3,
+    "p0": 0.8,
+    "beta_scale": 1.0,
+    "acceptance_noise_sd": 0.0,
+    "log_every": 100,
+    "eval_episodes": 200
+  },
+  "versions": {
+    "torch": "2.14.0+cpu",
+    "python": "3.12.16"
+  }
+}

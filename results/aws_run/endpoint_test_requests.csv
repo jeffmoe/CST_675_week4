@@ -1,0 +1,11 @@
+row,state,Expected_Ride_Duration,Vehicle_Type,Customer_Loyalty_Status,Location_Category,Time_of_Booking,historical_price,multiplier,base_fare,price
+778,start of shift,171,Economy,Gold,Suburban,Afternoon,448.31,1.15,597.43,687.05
+778,drivers scarce,171,Economy,Gold,Suburban,Afternoon,448.31,1.15,597.43,687.05
+334,start of shift,44,Economy,Silver,Urban,Afternoon,179.94,1.15,153.84,176.91
+334,drivers scarce,44,Economy,Silver,Urban,Afternoon,179.94,1.15,153.84,176.91
+271,start of shift,163,Premium,Regular,Suburban,Night,556.9,1.15,616.39,708.85
+271,drivers scarce,163,Premium,Regular,Suburban,Night,556.9,1.15,616.39,708.85
+802,start of shift,11,Premium,Gold,Urban,Night,97.78,1.5,85.47,128.21
+802,drivers scarce,11,Premium,Gold,Urban,Night,97.78,1.5,85.47,128.21
+216,start of shift,27,Economy,Silver,Urban,Night,70.2,1.15,94.46,108.62
+216,drivers scarce,27,Economy,Silver,Urban,Night,70.2,1.15,94.46,108.62

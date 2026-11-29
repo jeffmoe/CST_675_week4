@@ -1,0 +1,122 @@
+[
+  {
+    "timesteps": 13272,
+    "episodes": 100,
+    "episode_reward": 24201.23527524924
+  },
+  {
+    "timesteps": 25824,
+    "episodes": 200,
+    "episode_reward": 24883.160165725592
+  },
+  {
+    "timesteps": 38112,
+    "episodes": 300,
+    "episode_reward": 25013.600947052426
+  },
+  {
+    "timesteps": 50532,
+    "episodes": 400,
+    "episode_reward": 25706.664669007325
+  },
+  {
+    "timesteps": 63088,
+    "episodes": 500,
+    "episode_reward": 26381.82970166404
+  },
+  {
+    "timesteps": 75620,
+    "episodes": 600,
+    "episode_reward": 26740.84197195116
+  },
+  {
+    "timesteps": 88152,
+    "episodes": 700,
+    "episode_reward": 27135.3927036667
+  },
+  {
+    "timesteps": 100876,
+    "episodes": 800,
+    "episode_reward": 27622.297025576478
+  },
+  {
+    "timesteps": 113480,
+    "episodes": 900,
+    "episode_reward": 28026.10661156316
+  },
+  {
+    "timesteps": 126064,
+    "episodes": 1000,
+    "episode_reward": 28445.403424789558
+  },
+  {
+    "timesteps": 138784,
+    "episodes": 1100,
+    "episode_reward": 28706.490012972703
+  },
+  {
+    "timesteps": 151512,
+    "episodes": 1200,
+    "episode_reward": 28260.747376180658
+  },
+  {
+    "timesteps": 164008,
+    "episodes": 1300,
+    "episode_reward": 29074.33853692485
+  },
+  {
+    "timesteps": 176636,
+    "episodes": 1400,
+    "episode_reward": 28584.06228486075
+  },
+  {
+    "timesteps": 189156,
+    "episodes": 1500,
+    "episode_reward": 28527.747438174567
+  },
+  {
+    "timesteps": 201424,
+    "episodes": 1600,
+    "episode_reward": 28429.308972797153
+  },
+  {
+    "timesteps": 213928,
+    "episodes": 1700,
+    "episode_reward": 28474.296830346146
+  },
+  {
+    "timesteps": 226548,
+    "episodes": 1800,
+    "episode_reward": 28760.785390552926
+  },
+  {
+    "timesteps": 239276,
+    "episodes": 1900,
+    "episode_reward": 28774.517421915065
+  },
+  {
+    "timesteps": 251988,
+    "episodes": 2000,
+    "episode_reward": 28993.99397437
+  },
+  {
+    "timesteps": 264796,
+    "episodes": 2100,
+    "episode_reward": 28949.136986950096
+  },
+  {
+    "timesteps": 277444,
+    "episodes": 2200,
+    "episode_reward": 28562.69977549666
+  },
+  {
+    "timesteps": 290228,
+    "episodes": 2300,
+    "episode_reward": 29003.084313590174
+  },
+  {
+    "timesteps": 302708,
+    "episodes": 2400,
+    "episode_reward": 29040.955997680583
+  }
+]

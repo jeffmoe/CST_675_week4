@@ -1,0 +1,21 @@
+{
+  "image_tag": "2.14-cpu-amzn2023-sagemaker",
+  "smoke_job": "ppo-surge-smoke-2026-11-29-00-15-20-457",
+  "done": [
+    "smoke",
+    "train",
+    "tune",
+    "eval",
+    "metrics",
+    "deploy"
+  ],
+  "train_job": "ppo-surge-2026-11-29-00-17-31-295",
+  "train_model": "s3://sagemaker-surge-pricing-010798386222/surge-pricing/output/ppo-surge-2026-11-29-00-17-31-295/output/model.tar.gz",
+  "tuning_job": "ppo-surge-tune-261128-1824",
+  "best_job": "ppo-surge-tune-261128-1824-004-a79cb387",
+  "best_model": "s3://sagemaker-surge-pricing-010798386222/surge-pricing/output/ppo-surge-tune-261128-1824-004-a79cb387/output/model.tar.gz",
+  "billable_training_hours": 0.327,
+  "endpoint": "ppo-surge-pricing-20261128-184511",
+  "serverless_endpoint": "ppo-surge-serverless-20261128-184511",
+  "deployed_model": "ppo-surge-tune-261128-1824-004-a79cb387"
+}
